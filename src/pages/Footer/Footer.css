@@ -1,0 +1,38 @@
+/* Footer */
+
+footer {
+  background: #102d50;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+footer h2 {
+  margin-bottom: 12px;
+}
+
+footer p {
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+@media(max-width: 600px) {
+  .navbar {
+    padding: 18px 5%;
+  }
+
+  .navbar nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .navbar nav a {
+    font-size: 12px;
+  }
+
+  .nav-buttons {
+    width: 100%;
+  }
+}  

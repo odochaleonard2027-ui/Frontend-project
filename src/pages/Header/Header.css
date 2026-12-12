@@ -1,0 +1,80 @@
+/* HEADER AND NAVIGATION */
+
+.site-header {
+  background: #102b4e;
+  color: white;
+  min-height: 75px;
+  padding: 15px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  position: fixed;
+}
+
+.brand {
+  font-size: 25px;
+  font-weight: bold;
+  color: white;
+}
+
+.brand span {
+  color: #e5b54a;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: white;
+}
+
+.nav-links a:hover {
+  color: #e5b54a;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+/* MOBILE SCREEN */
+
+@media (max-width: 768px) {
+
+  .site-header {
+    padding: 15px 5%;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #102b4e;
+    flex-direction: column;
+    gap: 0;
+    z-index: 100;
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 16px 7%;
+    border-top: 1px solid #ffffff30;
+  }
+}

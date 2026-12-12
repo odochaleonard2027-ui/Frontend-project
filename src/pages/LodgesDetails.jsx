@@ -1,97 +1,62 @@
 
-import { useParams, Link } from "react-router-dom";
-
-const lodges = [
-  {
-    id: 1,
-    name: "Royal Students Lodge",
-    location: "Ihiagwa",
-    type: "Self-contained",
-    price: 350000,
-    image: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=1000",
-    description: "A comfortable demonstration accommodation for students around FUTO.",
-    facilities: ["Water Supply", "Electricity", "Security", "Parking Space"],
-  },
-  {
-    id: 2,
-    name: "Green Valley Hostel",
-    location: "Eziobodo",
-    type: "Shared Apartment",
-    price: 180000,
-    image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1000",
-    description: "An affordable demonstration apartment for students.",
-    facilities: ["Water Supply", "Electricity", "Shared Kitchen"],
-  },
-  {
-    id: 3,
-    name: "Campus View Apartments",
-    location: "Umuchima",
-    type: "Self-contained",
-    price: 420000,
-    image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1000",
-    description: "A modern demonstration apartment with convenient facilities.",
-    facilities: ["Water Supply", "Electricity", "Security"],
-  },
-];
-
+import { Link, useParams } from "react-router-dom";
+import { lodges, formatPrice } from "../data/lodge";
+import './LodgesDetails.css'
 function LodgeDetails() {
-
   const { id } = useParams();
 
-  const lodge = lodges.find(
-    (item) => item.id === Number(id)
-  );
+  const lodge = lodges.find((item) => item.id === id);
 
   if (!lodge) {
-    return <h2>Accommodation not found.</h2>;
+    return (
+      <section className="section">
+        <h1>Accommodation Not Found</h1>
+        <Link to="/lodges">Return to accommodation listings</Link>
+      </section>
+    );
   }
 
   return (
-    <div className="details-page">
-
+    <section className="section details-page">
       <Link to="/lodges" className="back-link">
-        ← Back to Lodges
+        ← Back to Listings
       </Link>
 
-      <img
-        src={lodge.image}
-        alt={lodge.name}
-        className="details-image"
-      />
+      <div className="details-placeholder">
+        DEMONSTRATION PROPERTY PHOTO
+      </div>
 
       <div className="details-content">
-
-        <span className="lodge-type">
-          {lodge.type}
-        </span>
+        <p className="demo-notice">
+          Demonstration property. Availability and details
+          have not been verified.
+        </p>
 
         <h1>{lodge.name}</h1>
 
-        <p>{lodge.location}, Near FUTO</p>
+        <p><strong>Location:</strong> {lodge.location}</p>
+        <p><strong>Accommodation:</strong> {lodge.type}</p>
+        <p><strong>Room:</strong> {lodge.rooms}</p>
 
-        <h2>
-          ₦{lodge.price.toLocaleString("en-NG")}/year
-        </h2>
+        <h2>{formatPrice(lodge.price)} per year and three months</h2>
 
-        <h3>About this accommodation</h3>
-
+        <h3>Description</h3>
         <p>{lodge.description}</p>
 
-        <h3>Available Facilities</h3>
+        <h3>Facilities</h3>
 
         <ul>
-          {lodge.facilities.map((facility) => (
+          {lodge.amenities.map((facility) => (
             <li key={facility}>{facility}</li>
           ))}
         </ul>
 
-        <button className="register-btn">
-          Request Inspection
-        </button>
-
+        <p className="notice">
+          Inspection requests and landlord contact will be
+          connected in a later development lesson.
+        </p>
       </div>
-
-    </div>
+    </section>
   );
 }
 

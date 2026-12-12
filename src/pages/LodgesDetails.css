@@ -1,0 +1,57 @@
+.section {
+  padding: 55px 7%;
+}
+
+.section h1,
+.section h2 {
+  color: #102b4e;
+}
+
+/* DETAILS PAGE */
+
+.details-page {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.details-placeholder {
+  min-height: 300px;
+  margin: 20px 0;
+  border-radius: 10px;
+}
+
+.details-content {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.details-content li {
+  margin-bottom: 10px;
+}
+
+.back-link {
+  color: #245783;
+  font-weight: bold;
+}
+
+.demo-notice,
+.notice {
+  background: #fff4d8;
+  color: #735414;
+  padding: 12px;
+  border-radius: 6px;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px){
+    .section {
+       padding: 35px 5%;
+    }
+
+    .details-placeholder {
+      min-height: 200px;
+    }
+     
+}
+

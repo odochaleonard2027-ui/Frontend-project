@@ -1,0 +1,109 @@
+/* SEARCH FILTERS */
+
+.filter-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.filter-container input,
+.filter-container select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+  min-width: 0;
+}
+
+/* ACCOMMODATION CARDS */
+
+.lodge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.lodge-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #00000010;
+}
+
+.lodge-placeholder,
+.details-placeholder {
+  background: linear-gradient(135deg, #d8e2ec, #a9bfd3);
+  color: #102b4e;
+  min-height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.lodge-image {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+
+.lodge-info {
+  padding: 20px;
+}
+
+.lodge-info h3 {
+  color: #102b4e;
+}
+
+.lodge-info p {
+  color: #666;
+}
+
+.lodge-info strong {
+  display: block;
+  margin: 15px 0;
+  color: #102b4e;
+}
+
+/* BUTTONS */
+
+.btn {
+  display: inline-block;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: center;
+}
+
+
+.btn-primary {
+    background: #e5b54a;
+    color: #102b4e;
+    font-weight: bold;
+}
+
+.btn-secondary {
+  background: #102b4e;
+  color: white;
+}
+
+.empty-message {
+  padding: 25px;
+  background: white;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px){
+    .section {
+        padding: 35px 5%;
+    }
+    .filter-container {
+      grid-template-columns: 1fr;
+    }
+
+}
