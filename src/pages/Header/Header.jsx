@@ -29,7 +29,7 @@ const Header = () => {
         <nav className={`nav-links ${menuOpen ? "is-open" : ""}`}>
           <Link to="/" onClick={closeMenu}>Home</Link>
           <Link to="/lodges" onClick={closeMenu}>Find Lodges</Link>
-          <a href="/About" onClick={closeMenu}>About Us</a>
+          <Link to="/About" onClick={closeMenu}>About Us</Link>
           <Link to="/LoginPage" onclick={closeMenu}>Login</Link>
           <Link to="/RegisterPage" onclick={closeMenu}>Register</Link>
         </nav>
